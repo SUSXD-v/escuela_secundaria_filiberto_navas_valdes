@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logosecundaria.png">
+    <title>Quiénes Somos | Secundaria Oficial No. 0167</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #DAA661;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: #075D8B;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            animation: zoomIn 1s ease-out;
+            position: relative;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            z-index: 1100;
+            background: none;
+            border: none;
+            padding: 5px 10px;
+        }
+
+        nav {
+            background-color: #2563eb;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px;
+            animation: slideInUp 1s ease-in 0.5s both;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            background-color: white;
+            color: #1e3a8a;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            animation: pulse 0.6s infinite;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+            background-color: #1e3a8a;
+            color: white;
+        }
+
+        main {
+            padding: 30px;
+            max-width: 900px;
+            margin: auto;
+            animation: flipIn 1s ease-in 1s both;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        h2:hover {
+            color: #2563eb;
+            transform: translateX(10px);
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin-top: 30px;
+            animation: slideInUp 1s ease-in 1.5s both;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes flipIn {
+            from { transform: rotateY(90deg); opacity: 0; }
+            to { transform: rotateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* ========= RESPONSIVO ========= */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 10px;
+            }
+
+            header img {
+                max-width: 120px !important;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding-top: 80px;
+                padding-left: 20px;
+                gap: 20px;
+                transition: 0.4s ease;
+                z-index: 1000;
+                background-color: #2563eb;
+                overflow-y: auto;
+                box-sizing: border-box;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav a {
+                width: calc(100% - 40px);
+                text-align: left;
+                margin: 0;
+                animation: slideIn 0.4s ease;
+                box-sizing: border-box;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            ul {
+                padding-left: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            header h3, header p {
+                font-size: 14px;
+            }
+
+            nav {
+                width: 100%;
+                padding-left: 15px;
+                padding-right: 15px;
+                padding-top: 70px;
+                box-sizing: border-box;
+            }
+
+            nav a {
+                width: 100%;
+                padding: 12px 15px;
+            }
+
+            main {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 16px;
+            }
+
+            ul {
+                padding-left: 10px;
+            }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ========= GALERÍA DE IMÁGENES ========= */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+            animation: slideInUp 1s ease-in 0.5s both;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .gallery-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                margin: 30px 0;
+            }
+
+            .gallery-item {
+                border-radius: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-container {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin: 20px 0;
+            }
+
+            .gallery-item {
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="logosecundaria.png" alt="Logo de la Secundaria" style="max-width: 150px; height: auto; display: block; margin: 0 auto 10px;">
+        <h1>Quiénes Somos</h1>
+        <h3>Escuela Secundaria Oficial No. 0167</h3>
+        <p style="text-align: center;">"Prof. Filiberto Navas Valdés"</p>
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </header>
+
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="becas.html">Becas</a>
+        <a href="quienes_somos.html">Quiénes Somos</a>
+        <a href="instalaciones.html">Instalaciones</a>
+        <a href="materias.html">Materias</a>
+        <a href="ubicacion.html">Ubicación</a>
+    </nav>
+
+    <main id="content">
+        <h2>Nuestra Escuela</h2>
+        <p>
+            La <strong>Escuela Secundaria Oficial No. 0167 "Prof. Filiberto Navas Valdés"</strong>
+            es una institución pública ubicada en el municipio de <strong>Joquicingo, Estado de México</strong>,
+            dedicada a la formación académica, ética y social de los estudiantes de nivel secundaria.
+        </p>
+
+        <p>
+            Nuestro plantel brinda educación en el turno matutino y atiende a alumnos de la comunidad
+            y zonas cercanas, ofreciendo un espacio seguro, incluyente y orientado al aprendizaje.
+        </p>
+
+        <h2>Misión</h2>
+        <p>
+            Brindar una educación de calidad que promueva el desarrollo integral de los estudiantes,
+            fortaleciendo valores, conocimientos y habilidades que les permitan continuar sus estudios
+            y participar activamente en la sociedad.
+        </p>
+
+        <h2>Visión</h2>
+        <p>
+            Ser una institución reconocida por su compromiso educativo, su responsabilidad social
+            y la formación de alumnos críticos, responsables y con sentido de pertenencia a su comunidad.
+        </p>
+
+        <h2>Valores</h2>
+        <ul>
+            <li>Respeto</li>
+            <li>Responsabilidad</li>
+            <li>Honestidad</li>
+            <li>Solidaridad</li>
+            <li>Trabajo en equipo</li>
+        </ul>
+
+        <!-- GALERÍA DE IMÁGENES -->
+        <h2>Galería de la Escuela</h2>
+        <div class="gallery-container">
+            <div class="gallery-item">
+                <img src="somos1.jpeg" alt="Escuela Somos 1">
+            </div>
+            <div class="gallery-item">
+                <img src="somos2.jpeg" alt="Escuela Somos 2">
+            </div>
+            <div class="gallery-item">
+                <img src="somos3.jpeg" alt="Escuela Somos 3">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        © 2025 Escuela Secundaria Oficial No. 0167 "Prof. Filiberto Navas Valdés"
+    </footer>
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const menu = document.getElementById("menu");
+        const content = document.getElementById("content");
+
+        menuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            menu.classList.toggle("active");
+        });
+
+        content.addEventListener("click", () => {
+            menu.classList.remove("active");
+        });
+
+        document.querySelectorAll("nav a").forEach(link => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("active");
+            });
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!menu.contains(e.target) && !menuBtn.contains(e.target)) {
+                menu.classList.remove("active");
+            }
+        });
+    </script>
+</body>
+</html>

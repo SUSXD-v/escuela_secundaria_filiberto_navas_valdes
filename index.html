@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logosecundaria.png">
+<title>Secundaria Oficial No. 0167</title>
+
+<style>
+/* ========= GENERAL ========= */
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background-color:#DAA661;
+    overflow-x:hidden;
+}
+
+header{
+    background-color:#075D8B;
+    color:white;
+    padding:30px 20px;
+    text-align:center;
+    position:relative;
+}
+
+header h1{
+    margin:0;
+    font-size:26px;
+}
+
+header h2{
+    margin-top:10px;
+    font-size:18px;
+    font-weight:normal;
+}
+
+/* ========= MENÚ ========= */
+nav{
+    background-color:#2563eb;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    padding:15px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    background:white;
+    color:#1e3a8a;
+    padding:12px 20px;
+    border-radius:6px;
+    font-weight:bold;
+    transition:0.3s;
+    white-space:nowrap;
+}
+
+nav a:hover{
+    background:#1e3a8a;
+    color:white;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+/* ========= HAMBURGUESA ========= */
+.menu-btn{
+    display:none;
+    font-size:30px;
+    color:white;
+    cursor:pointer;
+    position:absolute;
+    top:15px;
+    right:20px;
+    z-index:1100;
+    background:none;
+    border:none;
+    padding:5px 10px;
+}
+
+/* ========= CONTENIDO ========= */
+main{
+    padding:30px;
+    max-width:900px;
+    margin:auto;
+}
+
+main h3{
+    color:#1e3a8a;
+}
+
+main p{
+    text-align:justify;
+}
+
+.info{
+    margin-top:25px;
+    background-color:#C09243;
+    padding:20px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.info:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ========= CARRUSEL ========= */
+.carousel-wrapper {
+    max-width: 900px;
+    margin: 30px auto;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    background: white;
+}
+
+.carousel-container {
+    width: 100%;
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.carousel-slide.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    font-size: 40px;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-prev {
+    left: 15px;
+}
+
+.carousel-next {
+    right: 15px;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid white;
+}
+
+.carousel-dot.active {
+    background-color: white;
+    transform: scale(1.3);
+}
+
+/* ========= FOOTER ========= */
+footer{
+    background-color:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:12px;
+}
+
+/* ========= RESPONSIVO ========= */
+@media (max-width:768px){
+    body{
+        overflow-x:hidden;
+    }
+
+    header{
+        padding:15px 10px;
+    }
+
+    header img{
+        max-width:120px !important;
+    }
+
+    header h1{
+        font-size:20px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    nav{
+        position:fixed;
+        top:0;
+        left:-100%;
+        width:100%;
+        height:100vh;
+        flex-direction:column;
+        justify-content:flex-start;
+        align-items:flex-start;
+        padding-top:80px;
+        padding-left:20px;
+        gap:20px;
+        transition:0.4s ease;
+        z-index:1000;
+        background-color:#2563eb;
+        overflow-y:auto;
+        box-sizing:border-box;
+    }
+
+    nav.active{
+        left:0;
+    }
+
+    nav a{
+        width:calc(100% - 40px);
+        text-align:left;
+        margin:0;
+        animation:slideIn 0.4s ease;
+        box-sizing:border-box;
+    }
+
+    main{
+        padding:20px;
+    }
+
+    h3{
+        font-size:18px;
+    }
+
+    .carousel-container {
+        height: 300px;
+    }
+
+    .carousel-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 30px;
+    }
+
+    .carousel-prev {
+        left: 10px;
+    }
+
+    .carousel-next {
+        right: 10px;
+    }
+}
+
+@media (max-width:480px){
+    header{
+        padding:10px;
+    }
+
+    header h1{
+        font-size:18px;
+    }
+
+    header h2{
+        font-size:14px;
+    }
+
+    nav{
+        width:100%;
+        padding-left:15px;
+        padding-right:15px;
+        padding-top:70px;
+        box-sizing:border-box;
+    }
+
+    nav a{
+        width:100%;
+        padding:12px 15px;
+    }
+
+    main{
+        padding:15px;
+    }
+
+    h3{
+        font-size:16px;
+    }
+
+    .carousel-container {
+        height: 250px;
+    }
+
+    .carousel-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+    }
+
+    .carousel-dot {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+/* ========= ANIMACIONES ========= */
+@keyframes slideIn{
+    from{transform:translateX(-30px); opacity:0;}
+    to{transform:translateX(0); opacity:1;}
+}
+
+@keyframes zoomIn{
+    from{transform:scale(0.8); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+@keyframes slideInUp{
+    from{transform:translateY(30px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+@keyframes flipIn{
+    from{transform:rotateY(-90deg); opacity:0;}
+    to{transform:rotateY(0); opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logosecundaria.png" alt="Logo de la Secundaria" style="max-width: 150px; height: auto; display: block; margin: 0 auto 10px;">
+    <h1>Escuela Secundaria Oficial No. 0167</h1>
+    <h2>"Prof. Filiberto Navas Valdés"</h2>
+    <div class="menu-btn" id="menuBtn">☰</div>
+</header>
+
+<nav id="menu">
+    <a href="index.html">Inicio</a>
+    <a href="becas.html">Becas</a>
+    <a href="quienes_somos.html">Quiénes Somos</a>
+    <a href="instalaciones.html">Instalaciones</a>
+    <a href="materias.html">Materias</a>
+    <a href="ubicacion.html">Ubicación</a>
+</nav>
+
+<main id="content">
+    <h3>Bienvenidos</h3>
+    <p>
+        Bienvenidos a la <strong>Escuela Secundaria Oficial No. 0167 "Profr. Filiberto Navas Valdés"</strong>, ubicada en el municipio de <strong>Joquicingo, Estado de México</strong>.
+        Nuestra institución está comprometida con la <strong>formación integral</strong> de los estudiantes, promoviendo el desarrollo académico, humano y social en un ambiente de respeto, inclusión y responsabilidad.
+    </p>
+
+    <!-- CARRUSEL DE IMÁGENES -->
+    <div class="carousel-wrapper">
+        <div class="carousel-container">
+            <div class="carousel-slide active">
+                <img src="inicio.jpeg" alt="Escuela Inicio 1">
+            </div>
+            <div class="carousel-slide">
+                <img src="inicio2.jpeg" alt="Escuela Inicio 2">
+            </div>
+            <div class="carousel-slide">
+                <img src="inicio3.jpeg" alt="Escuela Inicio 3">
+            </div>
+        </div>
+        <button class="carousel-btn carousel-prev" onclick="changeSlide(-1)">❮</button>
+        <button class="carousel-btn carousel-next" onclick="changeSlide(1)">❯</button>
+        <div class="carousel-indicators">
+            <span class="carousel-dot active" onclick="goToSlide(0)"></span>
+            <span class="carousel-dot" onclick="goToSlide(1)"></span>
+            <span class="carousel-dot" onclick="goToSlide(2)"></span>
+        </div>
+    </div>
+
+    <div class="info">
+        <h3>Información General</h3>
+        <p>
+            La <strong>Escuela Secundaria Oficial No. 0167</strong> es una <strong>secundaria general de turno matutino</strong>, que brinda atención educativa a jóvenes del municipio de Joquicingo y comunidades aledañas.
+            Contamos con personal docente capacitado y comprometido con la mejora continua del proceso educativo, alineado a los planes y programas oficiales de la <strong>Secretaría de Educación</strong>.
+        </p>
+    </div>
+
+    <div class="info">
+        <h3>Misión</h3>
+        <p>
+            Brindar una educación de calidad que permita a los estudiantes <strong>desarrollar conocimientos, habilidades, valores y actitudes</strong>, favoreciendo su formación académica y su participación responsable en la sociedad.
+        </p>
+    </div>
+
+    <div class="info">
+        <h3>Visión</h3>
+        <p>
+            Ser una institución educativa reconocida por su <strong>excelencia académica</strong>, el uso responsable de la tecnología, la formación en valores y la participación activa de la comunidad escolar en la mejora continua.
+        </p>
+    </div>
+
+    <div class="info">
+        <h3>Compromiso Educativo</h3>
+        <p>
+            Nuestra escuela tiene como compromiso:
+        </p>
+        <ul>
+            <li>Fortalecer las <strong>habilidades académicas, sociales y emocionales</strong> de los alumnos.</li>
+            <li>Promover valores como el <strong>respeto, la responsabilidad, la honestidad y la solidaridad</strong>.</li>
+            <li>Fomentar el <strong>pensamiento crítico</strong>, la creatividad y el trabajo colaborativo.</li>
+            <li>Impulsar el uso adecuado de las <strong>tecnologías de la información</strong> como apoyo al aprendizaje.</li>
+            <li>Mantener un ambiente escolar <strong>seguro, inclusivo y libre de violencia</strong>.</li>
+        </ul>
+    </div>
+
+    <div class="info">
+        <h3>Comunidad Escolar</h3>
+        <p>
+            La comunidad educativa está conformada por:
+        </p>
+        <ul>
+            <li>Alumnos comprometidos con su aprendizaje.</li>
+            <li>Docentes y personal administrativo con vocación de servicio.</li>
+            <li>Padres y madres de familia que participan activamente en la formación de sus hijos.</li>
+        </ul>
+        <p>
+            El trabajo conjunto fortalece el desarrollo integral de nuestros estudiantes y el crecimiento de la institución.
+        </p>
+    </div>
+
+    <div class="info">
+        <h3>Ubicación</h3>
+        <p>
+            📍 <strong>Municipio:</strong> Joquicingo<br>
+            📍 <strong>Estado:</strong> Estado de México<br>
+            📍 <strong>Turno:</strong> Matutino<br>
+            📍 <strong>Nivel:</strong> Secundaria General
+        </p>
+    </div>
+</main>
+
+<footer>
+© 2025 Escuela Secundaria Oficial No. 0167
+</footer>
+
+<script>
+// Funcionalidad del Carrusel
+let currentSlideIndex = 0;
+const slides = document.querySelectorAll('.carousel-slide');
+const dots = document.querySelectorAll('.carousel-dot');
+
+function showSlide(n) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    slides[n].classList.add('active');
+    dots[n].classList.add('active');
+}
+
+function changeSlide(n) {
+    currentSlideIndex += n;
+    if (currentSlideIndex >= slides.length) {
+        currentSlideIndex = 0;
+    } else if (currentSlideIndex < 0) {
+        currentSlideIndex = slides.length - 1;
+    }
+    showSlide(currentSlideIndex);
+}
+
+function goToSlide(n) {
+    currentSlideIndex = n;
+    showSlide(currentSlideIndex);
+}
+
+// Menú hamburguesa
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+const content = document.getElementById("content");
+
+menuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    menu.classList.toggle("active");
+});
+
+content.addEventListener("click", () => {
+    menu.classList.remove("active");
+});
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        menu.classList.remove("active");
+    });
+});
+
+document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target) && !menuBtn.contains(e.target)) {
+        menu.classList.remove("active");
+    }
+});
+
+// Auto-carrusel opcional (descomentar si lo quieres)
+/*
+let slideInterval = setInterval(() => {
+    changeSlide(1);
+}, 5000);
+
+// Pausar auto-carrusel al interactuar
+document.querySelector('.carousel-wrapper').addEventListener('mouseenter', () => {
+    clearInterval(slideInterval);
+});
+
+document.querySelector('.carousel-wrapper').addEventListener('mouseleave', () => {
+    slideInterval = setInterval(() => {
+        changeSlide(1);
+    }, 5000);
+});
+*/
+</script>
+
+</body>
+</html>

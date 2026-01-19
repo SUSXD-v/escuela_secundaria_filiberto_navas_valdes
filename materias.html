@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logosecundaria.png">
+    <title>Materias | Secundaria Oficial No. 0167</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #DAA661;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: #075D8B;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            animation: zoomIn 1s ease-out;
+            position: relative;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            z-index: 1100;
+            background: none;
+            border: none;
+            padding: 5px 10px;
+        }
+
+        nav {
+            background-color: #2563eb;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px;
+            animation: slideInUp 1s ease-in 0.5s both;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            background-color: white;
+            color: #1e3a8a;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            animation: pulse 0.6s infinite;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+            background-color: #1e3a8a;
+            color: white;
+        }
+
+        main {
+            padding: 30px;
+            max-width: 900px;
+            margin: auto;
+            animation: flipIn 1s ease-in 1s both;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        h2:hover {
+            color: #2563eb;
+            transform: translateX(10px);
+        }
+
+        ul {
+            text-align: left;
+            columns: 2;
+            -webkit-columns: 2;
+            -moz-columns: 2;
+            list-style-position: inside;
+            padding-left: 0;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            break-inside: avoid;
+            -webkit-column-break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        footer {
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin-top: 30px;
+            animation: slideInUp 1s ease-in 1.5s both;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes flipIn {
+            from { transform: rotateY(90deg); opacity: 0; }
+            to { transform: rotateY(0); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 10px;
+            }
+
+            header img {
+                max-width: 120px !important;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding-top: 80px;
+                padding-left: 20px;
+                gap: 20px;
+                transition: 0.4s ease;
+                z-index: 1000;
+                background-color: #2563eb;
+                overflow-y: auto;
+                box-sizing: border-box;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav a {
+                width: calc(100% - 40px);
+                text-align: left;
+                margin: 0;
+                animation: slideIn 0.4s ease;
+                box-sizing: border-box;
+            }
+
+            main {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            ul {
+                columns: 1;
+                padding-left: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            header h3, header p {
+                font-size: 14px;
+            }
+
+            nav {
+                width: 100%;
+                padding-left: 15px;
+                padding-right: 15px;
+                padding-top: 70px;
+                box-sizing: border-box;
+            }
+
+            nav a {
+                width: 100%;
+                padding: 12px 15px;
+            }
+
+            main {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 16px;
+            }
+
+            ul {
+                padding-left: 10px;
+            }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <img src="logosecundaria.png" alt="Logo de la Secundaria" style="max-width: 150px; height: auto; display: block; margin: 0 auto 10px;">
+        <h1>Materias</h1>
+        <h3>Escuela Secundaria Oficial No. 0167</h3>
+        <p style="text-align: center;">"Prof. Filiberto Navas Valdés"</p>
+        <button class="menu-btn" id="menuBtn">☰</button>
+    </header>
+
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="becas.html">Becas</a>
+        <a href="quienes_somos.html">Quiénes Somos</a>
+        <a href="instalaciones.html">Instalaciones</a>
+        <a href="materias.html">Materias</a>
+        <a href="ubicacion.html">Ubicación</a>
+    </nav>
+
+    <main id="content">
+        <h2>📚 Materias del Plan de Estudios</h2>
+        <p>
+            La <strong>secundaria general</strong> en México, incluyendo la <strong>Escuela Secundaria Oficial No. 0167 "Profr. Filiberto Navas Valdés"</strong>, sigue el <strong>plan de estudios establecido por la Secretaría de Educación Pública (SEP)</strong>. Este plan tiene como objetivo brindar una formación académica integral y preparar a los estudiantes para continuar su educación y enfrentar retos sociales y laborales.
+        </p>
+
+        <h3>📘 Materias Obligatorias</h3>
+        <p>
+            Los estudiantes cursan un conjunto de materias básicas que desarrollan competencias en diferentes áreas del conocimiento. Entre las principales asignaturas se encuentran:
+        </p>
+        <ul>
+            <li><strong>Español</strong> – Desarrollo de habilidades de lectura, escritura y comunicación.</li>
+            <li><strong>Matemáticas</strong> – Resolución de problemas, lógica y pensamiento numérico.</li>
+            <li><strong>Ciencias Naturales</strong> (Biología, Física y Química) – Comprensión de fenómenos naturales y procesos científicos.</li>
+            <li><strong>Historia</strong> – Estudio de hechos y procesos históricos, tanto de México como del mundo.</li>
+            <li><strong>Geografía</strong> – Conocimiento del espacio físico, humano y sus interacciones.</li>
+            <li><strong>Civismo y Ética</strong> – Valores, derechos humanos y participación responsable.</li>
+            <li><strong>Educación Física</strong> – Desarrollo de habilidades motrices, salud y bienestar.</li>
+            <li><strong>Arte</strong> (Expresión Artística) – Expresión cultural y creatividad.</li>
+            <li><strong>Tecnologías de la Información y la Comunicación (TIC)</strong> – Uso responsable de herramientas digitales.</li>
+            <li><strong>Lengua Extranjera (Inglés)</strong> – Introducción a una segunda lengua, usualmente inglés.</li>
+        </ul>
+
+        <h2>🧠 Competencias que se Desarrollan</h2>
+        <p>
+            Estas materias no sólo transmiten contenidos académicos, sino que también fomentan:
+        </p>
+        <ul>
+            <li><strong>Pensamiento crítico y resolución de problemas</strong></li>
+            <li><strong>Habilidades de comunicación oral y escrita</strong></li>
+            <li><strong>Valoración de la cultura y el entorno social</strong></li>
+            <li><strong>Colaboración y trabajo en equipo</strong></li>
+            <li><strong>Responsabilidad y ciudadanía activa</strong></li>
+        </ul>
+        <p>
+            Este conjunto de asignaturas y competencias busca fortalecer la formación integral de los estudiantes, preparándolos para continuar sus estudios en el nivel medio superior o incorporarse al mundo laboral con una base sólida de conocimientos y habilidades.
+        </p>
+    </main>
+
+    <footer>
+        © 2025 Escuela Secundaria Oficial No. 0167 "Prof. Filiberto Navas Valdés"
+    </footer>
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const menu = document.getElementById("menu");
+        const content = document.getElementById("content");
+
+        menuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            menu.classList.toggle("active");
+        });
+
+        content.addEventListener("click", () => {
+            menu.classList.remove("active");
+        });
+
+        document.querySelectorAll("nav a").forEach(link => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("active");
+            });
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!menu.contains(e.target) && !menuBtn.contains(e.target)) {
+                menu.classList.remove("active");
+            }
+        });
+    </script>
+</body>
+</html>

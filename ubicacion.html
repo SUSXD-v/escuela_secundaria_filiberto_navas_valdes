@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logosecundaria.png">
+<title>Ubicación | Secundaria Oficial No. 0167</title>
+
+<style>
+/* ========= GENERAL ========= */
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background-color:#DAA661;
+    overflow-x: hidden;
+}
+
+header{
+    background-color:#075D8B;
+    color:white;
+    padding:30px 20px;
+    text-align:center;
+    position:relative;
+    animation: zoomIn 1s ease-out;
+}
+
+header h1{
+    margin:0;
+    font-size:26px;
+}
+
+header h2{
+    margin-top:10px;
+    font-size:18px;
+    font-weight:normal;
+}
+
+/* ========= MENÚ ========= */
+nav{
+    background-color:#2563eb;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    padding:15px;
+    animation: slideInUp 1s ease-in 0.5s both;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    background:white;
+    color:#1e3a8a;
+    padding:12px 20px;
+    border-radius:6px;
+    font-weight:bold;
+    transition:0.3s;
+    white-space:nowrap;
+}
+
+nav a:hover{
+    background:#1e3a8a;
+    color:white;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+    animation: pulse 0.6s infinite;
+}
+
+/* ========= HAMBURGUESA ========= */
+.menu-btn{
+    display:none;
+    font-size:30px;
+    color:white;
+    cursor:pointer;
+    position:absolute;
+    top:15px;
+    right:20px;
+    z-index:1100;
+    background:none;
+    border:none;
+    padding:5px 10px;
+}
+
+/* ========= CONTENIDO ========= */
+main{
+    padding:30px;
+    max-width:900px;
+    margin:auto;
+    animation: slideInUp 1s ease-in 1.5s both;
+}
+
+main h3{
+    color:#1e3a8a;
+}
+
+main p{
+    text-align:justify;
+}
+
+.info{
+    margin-top:25px;
+    background-color:#C09243;
+    padding:20px;
+    border-radius:8px;
+    transition:0.3s;
+    animation: flipIn 1s ease-in 1s both;
+}
+
+.info:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ========= FOOTER ========= */
+footer{
+    background-color:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:12px;
+}
+
+/* ========= RESPONSIVO ========= */
+@media (max-width:768px){
+    header{
+        padding:15px 10px;
+    }
+
+    header img{
+        max-width:120px !important;
+    }
+
+    header h1{
+        font-size:20px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    nav{
+        position:fixed;
+        top:0;
+        left:-100%;
+        width:100%;
+        height:100vh;
+        flex-direction:column;
+        justify-content:flex-start;
+        align-items:flex-start;
+        padding-top:80px;
+        padding-left:20px;
+        gap:20px;
+        transition:0.4s ease;
+        z-index:1000;
+        background-color:#2563eb;
+        overflow-y:auto;
+        box-sizing:border-box;
+    }
+
+    nav.active{
+        left:0;
+    }
+
+    nav a{
+        width:calc(100% - 40px);
+        text-align:left;
+        margin:0;
+        animation:slideIn 0.4s ease;
+        box-sizing:border-box;
+    }
+
+    main{
+        padding:20px;
+    }
+
+    h3{
+        font-size:18px;
+    }
+
+    .info iframe {
+        height: 400px !important;
+    }
+}
+
+@media (max-width:480px){
+    header{
+        padding:10px;
+    }
+
+    header h1{
+        font-size:18px;
+    }
+
+    header h2{
+        font-size:14px;
+    }
+
+    nav{
+        width:100%;
+        padding-left:15px;
+        padding-right:15px;
+        padding-top:70px;
+        box-sizing:border-box;
+    }
+
+    nav a{
+        width:100%;
+        padding:12px 15px;
+    }
+
+    main{
+        padding:15px;
+    }
+
+    h3{
+        font-size:16px;
+    }
+
+    .info iframe {
+        height: 300px !important;
+    }
+}
+
+/* ========= ANIMACIONES ========= */
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideInUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes flipIn {
+    from { transform: rotateY(-90deg); opacity: 0; }
+    to { transform: rotateY(0); opacity: 1; }
+}
+
+@keyframes slideIn{
+    from{transform:translateX(-30px); opacity:0;}
+    to{transform:translateX(0); opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logosecundaria.png" alt="Logo de la Secundaria" style="max-width: 150px; height: auto; display: block; margin: 0 auto 10px;">
+    <h1>Escuela Secundaria Oficial No. 0167</h1>
+    <h2>"Prof. Filiberto Navas Valdés"</h2>
+    <div class="menu-btn" id="menuBtn">☰</div>
+</header>
+
+<nav id="menu">
+    <a href="index.html">Inicio</a>
+    <a href="becas.html">Becas</a>
+    <a href="quienes_somos.html">Quiénes Somos</a>
+    <a href="instalaciones.html">Instalaciones</a>
+    <a href="materias.html">Materias</a>
+    <a href="ubicacion.html">Ubicación</a>
+</nav>
+
+<main id="content">
+    <h3>Ubicación</h3>
+    <p>
+        La Escuela Secundaria Oficial No. 0167 "Prof. Filiberto Navas Valdés" se encuentra ubicada en el municipio de Joquicingo, Estado de México. Nuestra institución está comprometida con la educación de calidad y el desarrollo integral de los estudiantes en un entorno seguro y accesible.
+    </p>
+
+    <div class="info">
+        <h3>Información de Ubicación</h3>
+        <p>
+            📍 <strong>Municipio:</strong> Joquicingo<br>
+            📍 <strong>Estado:</strong> Estado de México<br>
+            📍 <strong>Turno:</strong> Matutino<br>
+            📍 <strong>Nivel:</strong> Secundaria General
+        </p>
+    </div>
+
+    <div class="info">
+        <h3>Mapa Interactivo</h3>
+        <p>
+            A continuación, puedes ver la ubicación exacta de nuestra escuela en Google Maps. Haz clic en el mapa para obtener direcciones o explorar la zona.
+        </p>
+        <div style="text-align: center; margin-top: 20px;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1271.9019958937647!2d-99.53655543792296!3d19.050392639583105!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cdecb1a81056cb%3A0xee2b4b0e0c726a14!2sSecundaria%20Filiberto%20Nava%20Valdes%20No.%20167!5e0!3m2!1ses!2smx!4v1767759433867!5m2!1ses!2smx" width="100%" height="500" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</main>
+
+<footer>
+© 2025 Escuela Secundaria Oficial No. 0167
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+const content = document.getElementById("content");
+
+menuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    menu.classList.toggle("active");
+});
+
+content.addEventListener("click", () => {
+    menu.classList.remove("active");
+});
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        menu.classList.remove("active");
+    });
+});
+
+document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target) && !menuBtn.contains(e.target)) {
+        menu.classList.remove("active");
+    }
+});
+</script>
+
+</body>
+</html>
